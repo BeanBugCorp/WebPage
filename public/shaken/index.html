@@ -3,14 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shaken · Support</title>
-<meta name="title-en" content="Shaken · Support">
-<meta name="title-es" content="Shaken · Soporte">
-<meta name="description" content="Shaken, the shake-the-phone party game by BeanBugCorp. / Shaken, el juego de fiesta de agitar el teléfono, por BeanBugCorp.">
+<title>Shaken · The shake-to-play party game</title>
+<meta name="title-en" content="Shaken · The shake-to-play party game">
+<meta name="title-es" content="Shaken · El juego de fiesta que se juega agitando">
+<meta name="description" content="Shaken is a party game for adults: shake the phone, reveal the next game, play and pass. 20+ games in English and Spanish. Works offline, collects no data.">
+<meta property="og:title" content="Shaken · The shake-to-play party game">
+<meta property="og:description" content="Shake the phone, reveal the next game, play and pass. 20+ party games in English and Spanish.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://beanbugcorp.com/shaken/">
+<meta name="theme-color" content="#040714">
+<link rel="preload" href="fonts/Orbitron_900Black.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="marketing.css">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
-<body>
+<body class="marketing">
 <header class="top">
   <a class="brand" href="index.html" data-keep-lang>SHAKEN</a>
   <div class="toggle" role="group" aria-label="Language / Idioma">
@@ -19,37 +26,220 @@
   </div>
 </header>
 
-<main>
+<main class="wide">
 
-<article data-lang="en" lang="en">
-  <h1>Shaken</h1>
-  <p class="date">A party game for adults of legal drinking age. Shake the phone, accept your fate. Drink responsibly.</p>
+  <!-- ============================== HERO ============================== -->
+  <section class="hero">
+    <div class="hero-text">
+      <p class="tag">
+        <span data-lang="en">◢ SHAKE · REVEAL · PLAY ◣</span>
+        <span data-lang="es">◢ AGITA · DESCUBRE · JUEGA ◣</span>
+      </p>
+      <h1 class="logo">SHAKEN</h1>
+      <p class="sub">NOT STIRRED</p>
+      <p class="lead">
+        <span data-lang="en">The party game that lives in your phone. 23 games, one phone passed around the table. Shake it, see what you’re playing and accept your fate.</span>
+        <span data-lang="es">El juego de fiesta que vive en tu teléfono. 26 juegos y un solo teléfono que pasa de mano en mano. Agítalo, descubre qué toca y acepta tu suerte.</span>
+      </p>
+      <div class="cta-row">
+        <span class="pill">
+          <span data-lang="en">Coming soon to iPhone</span>
+          <span data-lang="es">Muy pronto en iPhone</span>
+        </span>
+        <a class="ghost" href="#how" data-scroll>
+          <span data-lang="en">How it works ↓</span>
+          <span data-lang="es">Cómo funciona ↓</span>
+        </a>
+      </div>
+      <p class="fine">
+        <span data-lang="en">18+ · Any drink counts · Drink responsibly</span>
+        <span data-lang="es">18+ · Cualquier bebida cuenta · Bebe con responsabilidad</span>
+      </p>
+    </div>
 
-  <h2>Support</h2>
-  <p>Questions, problems or feedback? Write to us at <a href="mailto:beanbugcorp@gmail.com">beanbugcorp@gmail.com</a> and we’ll get back to you.</p>
+    <div class="demo">
+      <button type="button" class="shaker" id="shaker">
+        <span class="sr-only" data-lang="en">Shake the shaker to reveal a game</span>
+        <span class="sr-only" data-lang="es">Agita el shaker para descubrir un juego</span>
+        <svg viewBox="0 0 100 150" aria-hidden="true" focusable="false">
+          <defs>
+            <radialGradient id="ambient" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#4D9DFF" stop-opacity="0.3"/>
+              <stop offset="45%" stop-color="#4D9DFF" stop-opacity="0.12"/>
+              <stop offset="100%" stop-color="#4D9DFF" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="glass" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.14"/>
+              <stop offset="100%" stop-color="#4D9DFF" stop-opacity="0.04"/>
+            </linearGradient>
+            <path id="cap" d="M 40.56 24.87 L 40.56 15.62 Q 40.56 10.81 45.38 10.81 L 54.62 10.81 Q 59.44 10.81 59.44 15.62 L 59.44 24.87 Z"/>
+            <path id="seat" d="M 37.42 28.2 L 62.58 28.2 L 62.58 34.48 L 37.42 34.48 Z"/>
+            <path id="dome" d="M 37.98 37.82 C 37.98 48.17 24.47 52.98 21.51 65.57 L 78.49 65.57 C 75.53 52.98 62.02 48.17 62.02 37.82 Z"/>
+            <path id="body" d="M 22.62 69.27 L 77.38 69.27 L 72.57 130.31 C 72.2 136.42 69.61 139.19 64.06 139.19 L 35.94 139.19 C 30.39 139.19 27.8 136.42 27.43 130.31 Z"/>
+            <path id="inner" d="M 27.8 77.22 C 28.91 92.95 30.57 109.59 31.69 125.32"/>
+            <g id="speed">
+              <path d="M 70 16 C 77 23 78 31 74 39"/>
+              <path d="M 80 11 C 89 20 90 32 85 42"/>
+              <path d="M 30 16 C 23 23 22 31 26 39"/>
+              <path d="M 20 11 C 11 20 10 32 15 42"/>
+            </g>
+            <g id="tin">
+              <use href="#body"/><use href="#dome"/><use href="#seat"/><use href="#cap"/>
+            </g>
+          </defs>
 
-  <div class="cards">
-    <a class="card" href="privacy.html" data-keep-lang><strong>Privacy Policy</strong><span>Shaken collects no personal data.</span></a>
-    <a class="card" href="terms.html" data-keep-lang><strong>Terms of Use</strong><span>Age requirement and responsible play.</span></a>
-  </div>
-</article>
+          <ellipse class="ambient" cx="50" cy="75" rx="50" ry="75" fill="url(#ambient)"/>
 
-<article data-lang="es" lang="es">
-  <h1>Shaken</h1>
-  <p class="date">Un juego de fiesta para adultos con la edad legal para beber. Agita el teléfono, acepta tu suerte. Bebe con responsabilidad.</p>
+          <g class="lines neon accent thin">
+            <use class="halo" href="#speed"/><use class="mid" href="#speed"/><use class="hot" href="#speed"/><use class="core" href="#speed"/>
+          </g>
 
-  <h2>Soporte</h2>
-  <p>¿Preguntas, problemas o comentarios? Escríbenos a <a href="mailto:beanbugcorp@gmail.com">beanbugcorp@gmail.com</a> y te responderemos.</p>
+          <g class="tin-group">
+            <use class="glass" href="#tin"/>
+            <g class="neon primary">
+              <use class="halo" href="#tin"/><use class="mid" href="#tin"/><use class="hot" href="#tin"/><use class="core" href="#tin"/>
+            </g>
+            <g class="neon primary hair">
+              <use class="halo" href="#inner"/><use class="mid" href="#inner"/><use class="hot" href="#inner"/><use class="core" href="#inner"/>
+            </g>
+          </g>
+        </svg>
+      </button>
 
-  <div class="cards">
-    <a class="card" href="privacy.html" data-keep-lang><strong>Política de privacidad</strong><span>Shaken no recopila datos personales.</span></a>
-    <a class="card" href="terms.html" data-keep-lang><strong>Términos de uso</strong><span>Requisito de edad y juego responsable.</span></a>
-  </div>
-</article>
+      <div class="reveal" aria-live="polite">
+        <p class="phase" id="phase">
+          <span data-lang="en">⚡ TAP TO SHAKE</span>
+          <span data-lang="es">⚡ TOCA PARA AGITAR</span>
+        </p>
+        <p class="game" id="game">
+          <span data-lang="en">Try it</span>
+          <span data-lang="es">Pruébalo</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== HOW IT WORKS ============================== -->
+  <section class="section" id="how">
+    <h2 class="kicker">
+      <span data-lang="en">How it works</span>
+      <span data-lang="es">Cómo funciona</span>
+    </h2>
+    <ol class="steps">
+      <li>
+        <span class="num">01</span>
+        <h3><span data-lang="en">Pick your games</span><span data-lang="es">Elige tus juegos</span></h3>
+        <p>
+          <span data-lang="en">Switch on the games you want in tonight’s roster and choose how many rounds to play.</span>
+          <span data-lang="es">Activa los juegos que quieres en el roster de esta noche y decide cuántas rondas jugar.</span>
+        </p>
+      </li>
+      <li>
+        <span class="num">02</span>
+        <h3><span data-lang="en">Shake the phone</span><span data-lang="es">Agita el teléfono</span></h3>
+        <p>
+          <span data-lang="en">Shake it, or tap the button, and Shaken reveals the next game. The rules are one tap away.</span>
+          <span data-lang="es">Agítalo, o presiona el botón, y Shaken revela el siguiente juego. Las reglas están a un toque.</span>
+        </p>
+      </li>
+      <li>
+        <span class="num">03</span>
+        <h3><span data-lang="en">Play and pass</span><span data-lang="es">Juega y pasa</span></h3>
+        <p>
+          <span data-lang="en">Play the round, then pass the phone to the next person. Repeat until the last round.</span>
+          <span data-lang="es">Jueguen la ronda y pasen el teléfono a la siguiente persona. Repitan hasta la última ronda.</span>
+        </p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ============================== FEATURES ============================== -->
+  <section class="section">
+    <h2 class="kicker">
+      <span data-lang="en">What’s inside</span>
+      <span data-lang="es">Qué incluye</span>
+    </h2>
+    <div class="features">
+      <div class="feature">
+        <h3><span data-lang="en">23 games</span><span data-lang="es">26 juegos</span></h3>
+        <p>
+          <span data-lang="en">Classics like Never Have I Ever and Waterfall, plus quick-reflex games like Fire and Follow the Leader.</span>
+          <span data-lang="es">Clásicos como Yo Nunca Nunca y Cascada, y juegos de reflejos como Fuego y Atento al Dedo.</span>
+        </p>
+      </div>
+      <div class="feature">
+        <h3><span data-lang="en">English &amp; Spanish</span><span data-lang="es">Inglés y español</span></h3>
+        <p>
+          <span data-lang="en">Switch languages any time, right from the first screen.</span>
+          <span data-lang="es">Cambia de idioma cuando quieras, desde la primera pantalla.</span>
+        </p>
+      </div>
+      <div class="feature">
+        <h3><span data-lang="en">Works offline</span><span data-lang="es">Funciona sin conexión</span></h3>
+        <p>
+          <span data-lang="en">No sign-up and no Wi-Fi needed. Open it and play.</span>
+          <span data-lang="es">Sin registro y sin Wi-Fi. Ábrela y a jugar.</span>
+        </p>
+      </div>
+      <div class="feature">
+        <h3><span data-lang="en">Zero data collected</span><span data-lang="es">Cero datos recopilados</span></h3>
+        <p>
+          <span data-lang="en">No ads, no tracking, no accounts. See the <a href="privacy.html" data-keep-lang>privacy policy</a>.</span>
+          <span data-lang="es">Sin anuncios, sin rastreo, sin cuentas. Lee la <a href="privacy.html" data-keep-lang>política de privacidad</a>.</span>
+        </p>
+      </div>
+      <div class="feature">
+        <h3><span data-lang="en">Any drink counts</span><span data-lang="es">Cualquier bebida cuenta</span></h3>
+        <p>
+          <span data-lang="en">Water, soda, whatever you’re having. The fun is the game, not the drink.</span>
+          <span data-lang="es">Agua, refresco, lo que estés tomando. Lo divertido es el juego, no la bebida.</span>
+        </p>
+      </div>
+      <div class="feature">
+        <h3><span data-lang="en">Made for groups</span><span data-lang="es">Hecho para grupos</span></h3>
+        <p>
+          <span data-lang="en">One phone for the whole table. The screen stays awake while you play.</span>
+          <span data-lang="es">Un solo teléfono para toda la mesa. La pantalla se mantiene encendida mientras juegan.</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== RESPONSIBLE PLAY ============================== -->
+  <section class="section">
+    <p class="notice">
+      <strong><span data-lang="en">Play responsibly.</span><span data-lang="es">Juega con responsabilidad.</span></strong>
+      <span data-lang="en">Shaken is for adults of legal drinking age (18+). Nobody ever has to drink. Know your limits, look after each other and never drink and drive.</span>
+      <span data-lang="es">Shaken es para adultos con la edad legal para beber (18+). Nadie está obligado a beber. Conoce tus límites, cuídense entre todos y nunca manejes si bebiste.</span>
+    </p>
+  </section>
+
+  <!-- ============================== SUPPORT ============================== -->
+  <section class="section" id="support">
+    <h2 class="kicker">
+      <span data-lang="en">Support</span>
+      <span data-lang="es">Soporte</span>
+    </h2>
+    <p class="support-copy">
+      <span data-lang="en">Questions, bugs or ideas for new games? Write to us at <a href="mailto:beanbugcorp@gmail.com">beanbugcorp@gmail.com</a> and we’ll get back to you.</span>
+      <span data-lang="es">¿Preguntas, fallas o ideas para nuevos juegos? Escríbenos a <a href="mailto:beanbugcorp@gmail.com">beanbugcorp@gmail.com</a> y te responderemos.</span>
+    </p>
+    <div class="cards two">
+      <a class="card" href="privacy.html" data-keep-lang>
+        <strong><span data-lang="en">Privacy Policy</span><span data-lang="es">Política de privacidad</span></strong>
+        <span data-lang="en">Shaken collects no personal data.</span><span data-lang="es">Shaken no recopila datos personales.</span>
+      </a>
+      <a class="card" href="terms.html" data-keep-lang>
+        <strong><span data-lang="en">Terms of Use</span><span data-lang="es">Términos de uso</span></strong>
+        <span data-lang="en">Age requirement and responsible play.</span><span data-lang="es">Requisito de edad y juego responsable.</span>
+      </a>
+    </div>
+  </section>
 
 </main>
 
 <footer>© 2026 Jeshua Nava Avila · BeanBugCorp</footer>
 <script src="lang.js"></script>
+<script src="demo.js"></script>
 </body>
 </html>

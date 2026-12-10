@@ -26,6 +26,7 @@
     });
     var title = document.querySelector('meta[name="title-' + lang + '"]');
     if (title) document.title = title.content;
+    document.dispatchEvent(new CustomEvent('langchange', { detail: lang }));
   }
 
   document.addEventListener('click', function (e) {
@@ -36,7 +37,11 @@
     apply(lang);
   });
 
-  window.addEventListener('hashchange', function () { apply(pick()); });
+  // Only react to #en / #es, so in-page anchors don't change the language.
+  window.addEventListener('hashchange', function () {
+    var hash = location.hash.replace('#', '');
+    if (LANGS.indexOf(hash) !== -1) apply(hash);
+  });
 
   apply(pick());
 })();
